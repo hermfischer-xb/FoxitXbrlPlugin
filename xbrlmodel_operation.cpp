@@ -1,8 +1,21 @@
+﻿// Copyright (c) 2026 Exbee Ltd. All rights reserved.
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     https://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
 #include "stdafx.h"
-#include "arelle_operation.h"
+#include "xbrlmodel_operation.h"
 #include <atlbase.h>
 
-Arelle_Operation::Arelle_Operation(HWND hNavPage)
+XbrlModel_Operation::XbrlModel_Operation(HWND hNavPage)
 {
 	m_hNavPage = hNavPage;
 	m_pDoc = nullptr;
@@ -10,10 +23,13 @@ Arelle_Operation::Arelle_Operation(HWND hNavPage)
 	m_pRootBookmark = nullptr;
 }
 
-void Arelle_Operation::InitBookMark(FR_Document pDoc)
+void XbrlModel_Operation::InitPdfDoc(FR_Document pDoc)
 {
     m_pDoc = pDoc;;
     m_pDestDoc = FRDocGetPDDoc(m_pDoc);
+
+    //Get embedded XBRL JSON Doc
+
 
     //Get the root bookmark of the document, this item is not displayed on the page
     m_pRootBookmark = InitDocRootBookmark();
@@ -27,7 +43,7 @@ void Arelle_Operation::InitBookMark(FR_Document pDoc)
     ShowAllChildBookmark(NULL);
 }
 
-FPD_Bookmark Arelle_Operation::InitDocRootBookmark()
+FPD_Bookmark XbrlModel_Operation::InitDocRootBookmark()
 {
     //Get the root bookmark of the document
     FPD_Object hRootDic = FPDDocGetRoot(m_pDestDoc);
@@ -49,7 +65,7 @@ FPD_Bookmark Arelle_Operation::InitDocRootBookmark()
     }
 }
 
-void Arelle_Operation::DestroyBookmark(FPD_Bookmark hBookmark)
+void XbrlModel_Operation::DestroyBookmark(FPD_Bookmark hBookmark)
 {
     //Obtain the dictionary item information according to the input bookmark object
     FPD_Object hDeleteBookmarkDic = FPDBookmarkGetDictionary(hBookmark);
@@ -63,7 +79,7 @@ void Arelle_Operation::DestroyBookmark(FPD_Bookmark hBookmark)
 }
 
 //Add a new bookmark to the end of the parent bookmark
-FPD_Bookmark Arelle_Operation::AddChildBookmark(FPD_Bookmark hParent, FS_LPCSTR csTitle)
+FPD_Bookmark XbrlModel_Operation::AddChildBookmark(FPD_Bookmark hParent, FS_LPCSTR csTitle)
 {
     //Create an empty bookmark object
     FPD_Bookmark pChildBookmark = FPDBookmarkNew(NULL);
@@ -121,13 +137,13 @@ FPD_Bookmark Arelle_Operation::AddChildBookmark(FPD_Bookmark hParent, FS_LPCSTR 
     //Construct a new bookmark according to the created new bookmark dictionary object
     pChildBookmark = FPDBookmarkNew(hNewDic);
     //Send a signal to the interface to display a new bookmark
-	::SendMessage(m_hNavPage, SAMPLE_ARELLE_USERMSG_SHOWBOOKMARK, (WPARAM)pChildBookmark, NULL);
+	::SendMessage(m_hNavPage, SAMPLE_XBRLMODEL_USERMSG_SHOWBOOKMARK, (WPARAM)pChildBookmark, NULL);
 
     return pChildBookmark;
 }
 
 //Add a bookmark of the same level after the entered bookmark object
-FPD_Bookmark Arelle_Operation::AddSiblingBookmark(FPD_Bookmark hPreBookmark, FS_LPCSTR csTitle)
+FPD_Bookmark XbrlModel_Operation::AddSiblingBookmark(FPD_Bookmark hPreBookmark, FS_LPCSTR csTitle)
 {
     //Create an empty bookmark object
     FPD_Bookmark pSiblingBookmark = FPDBookmarkNew(NULL);
@@ -182,12 +198,12 @@ FPD_Bookmark Arelle_Operation::AddSiblingBookmark(FPD_Bookmark hPreBookmark, FS_
     //Construct a new bookmark according to the created new bookmark dictionary object
     pSiblingBookmark = FPDBookmarkNew(hNewDic);
     //Send a signal to the interface to display a new bookmark
-	::SendMessage(m_hNavPage, SAMPLE_ARELLE_USERMSG_SHOWBOOKMARK, (WPARAM)pSiblingBookmark, NULL);
+	::SendMessage(m_hNavPage, SAMPLE_XBRLMODEL_USERMSG_SHOWBOOKMARK, (WPARAM)pSiblingBookmark, NULL);
 
     return pSiblingBookmark;
 }
 
-FPD_Bookmark Arelle_Operation::FindBookmark(FPD_Bookmark hParent, FS_LPCSTR csTitle)
+FPD_Bookmark XbrlModel_Operation::FindBookmark(FPD_Bookmark hParent, FS_LPCSTR csTitle)
 {
     USES_CONVERSION;
 
@@ -251,7 +267,7 @@ FPD_Bookmark Arelle_Operation::FindBookmark(FPD_Bookmark hParent, FS_LPCSTR csTi
     return pChild;
 }
 
-void Arelle_Operation::GotoBookmarkDest(FPD_Bookmark hBookmark)
+void XbrlModel_Operation::GotoBookmarkDest(FPD_Bookmark hBookmark)
 {
     if(m_pDoc == nullptr || m_pDestDoc == nullptr)
     {
@@ -271,7 +287,7 @@ void Arelle_Operation::GotoBookmarkDest(FPD_Bookmark hBookmark)
     FRDocViewGotoPageByDest(FRDocGetCurrentDocView(m_pDoc), hDest);
 }
 
-void Arelle_Operation::DeleteBookmark(FPD_Bookmark hDeleteBookmark)
+void XbrlModel_Operation::DeleteBookmark(FPD_Bookmark hDeleteBookmark)
 {
     //Judging the validity of the entered bookmark
     if(FALSE == FPDBookmarkIsVaild(hDeleteBookmark))
@@ -334,10 +350,10 @@ void Arelle_Operation::DeleteBookmark(FPD_Bookmark hDeleteBookmark)
     //Set the document has been changed flag
     FRDocSetChangeMark(m_pDoc);
 	//Send a signal to the interface to remove the bookmark
-	::SendMessage(m_hNavPage, SAMPLE_ARELLE_USERMSG_SHOWBOOKMARK, (WPARAM)hDeleteBookmark, NULL);
+	::SendMessage(m_hNavPage, SAMPLE_XBRLMODEL_USERMSG_SHOWBOOKMARK, (WPARAM)hDeleteBookmark, NULL);
 }
 
-void Arelle_Operation::ShowAllChildBookmark(FPD_Bookmark hParent)
+void XbrlModel_Operation::ShowAllChildBookmark(FPD_Bookmark hParent)
 {
     if(hParent != NULL)
     {
@@ -355,7 +371,7 @@ void Arelle_Operation::ShowAllChildBookmark(FPD_Bookmark hParent)
     if(bGet)
     {
 		//Send a signal to the interface to display a new bookmark
-		::SendMessage(m_hNavPage, SAMPLE_ARELLE_USERMSG_SHOWBOOKMARK, (WPARAM)pChild, NULL);
+		::SendMessage(m_hNavPage, SAMPLE_XBRLMODEL_USERMSG_SHOWBOOKMARK, (WPARAM)pChild, NULL);
         //Recursive call to show children
         ShowAllChildBookmark(pChild);
 	
@@ -369,7 +385,7 @@ void Arelle_Operation::ShowAllChildBookmark(FPD_Bookmark hParent)
             {
                 pChild = pNextChild;
 				//Send a signal to the interface to display a new bookmark
-				::SendMessage(m_hNavPage, SAMPLE_ARELLE_USERMSG_SHOWBOOKMARK, (WPARAM)pNextChild, NULL);
+				::SendMessage(m_hNavPage, SAMPLE_XBRLMODEL_USERMSG_SHOWBOOKMARK, (WPARAM)pNextChild, NULL);
                 //Recursive call to show children
                 ShowAllChildBookmark(pNextChild);
             }
@@ -381,7 +397,7 @@ void Arelle_Operation::ShowAllChildBookmark(FPD_Bookmark hParent)
     }
 }
 
-void Arelle_Operation::DeleteBookmarkAndChild(FPD_Bookmark hParent)
+void XbrlModel_Operation::DeleteBookmarkAndChild(FPD_Bookmark hParent)
 {
     //Judging the validity of the entered bookmark
     if(FALSE == FPDBookmarkIsVaild(hParent))
@@ -417,7 +433,7 @@ void Arelle_Operation::DeleteBookmarkAndChild(FPD_Bookmark hParent)
     DeleteBookmark(hParent);
 }
 
-FPD_Object Arelle_Operation::AddNewBookmarkObject(FPD_Object hParentDic, FS_LPCSTR csTitle)
+FPD_Object XbrlModel_Operation::AddNewBookmarkObject(FPD_Object hParentDic, FS_LPCSTR csTitle)
 {
     //Gets the state of the curren page
     FS_INT32 nPage = -1;
@@ -499,7 +515,7 @@ FPD_Object Arelle_Operation::AddNewBookmarkObject(FPD_Object hParentDic, FS_LPCS
     return hNewDic;
 }
 
-void Arelle_Operation::AddParentBookmarkCount(FPD_Object hParentDic)
+void XbrlModel_Operation::AddParentBookmarkCount(FPD_Object hParentDic)
 {
     //Get the dictionary information of the number of children of the input object
     //The plus or minus of the number of children indicates whether the bookmark is in the expanded state
@@ -530,7 +546,7 @@ void Arelle_Operation::AddParentBookmarkCount(FPD_Object hParentDic)
     FPDDictionarySetAtNumber(hParentDic, "Count", count);
 }
 
-void Arelle_Operation::DeleteParentBookmarkCount(FPD_Object hParentDic)
+void XbrlModel_Operation::DeleteParentBookmarkCount(FPD_Object hParentDic)
 {
     //Get the dictionary information of the number of children of the input object
     //The plus or minus of the number of children indicates whether the bookmark is in the expanded state

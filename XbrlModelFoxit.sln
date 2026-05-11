@@ -1,9 +1,9 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.14.36414.22
+# Visual Studio Version 18
+VisualStudioVersion = 18.5.11723.231 stable
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Arelle", "Arelle.vcxproj", "{40061100-FC46-4E25-B39C-F6CB6A625AB0}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "XbrlModel", "XbrlModel.vcxproj", "{40061100-FC46-4E25-B39C-F6CB6A625AB0}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -26,6 +26,6 @@ Global
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		SolutionGuid = {EB43B7FA-7D5C-407B-B295-054911FE65B6}
+		SolutionGuid = {10342049-81ED-497D-ADD8-EDC46A0C365E}
 	EndGlobalSection
 EndGlobal

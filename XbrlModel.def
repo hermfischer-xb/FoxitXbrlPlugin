@@ -1,7 +1,7 @@
 ; Bookmark.def : Declares the module parameters for the DLL.
 
-LIBRARY      "Arelle"
-DESCRIPTION  'Arelle XBRL Foxit Plugin Windows Dynamic Link Library'
+LIBRARY      "XbrlModel"
+DESCRIPTION  'XbrlModel XBRL Foxit Plugin Windows Dynamic Link Library'
 
 EXPORTS
     ; Explicit exports can go here

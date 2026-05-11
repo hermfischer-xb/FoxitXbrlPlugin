@@ -1,8 +1,8 @@
-﻿// Arelle.h : main header file for the ARELLE DLL
+﻿// XbrlModel.h : main header file for the XBRLMODEL DLL
 //
 
-#if !defined(AFX_ARELLE_H__8BD1A6DA_7546_4A66_9558_AEC6D76EEC14__INCLUDED_)
-#define AFX_ARELLE_H__8BD1A6DA_7546_4A66_9558_AEC6D76EEC14__INCLUDED_
+#if !defined(AFX_XBRLMODEL_H__8BD1A6DA_7546_4A66_9558_AEC6D76EEC14__INCLUDED_)
+#define AFX_XBRLMODEL_H__8BD1A6DA_7546_4A66_9558_AEC6D76EEC14__INCLUDED_
 
 #if _MSC_VER > 1000
 #pragma once
@@ -15,18 +15,18 @@
 #include "resource.h"		// main symbols
 
 /////////////////////////////////////////////////////////////////////////////
-// CArelleApp
-// See Arelle.cpp for the implementation of this class
+// CXbrlModelApp
+// See XbrlModel.cpp for the implementation of this class
 //
 
-class CArelleApp : public CWinApp
+class CXbrlModelApp : public CWinApp
 {
 public:
-	CArelleApp();
+	CXbrlModelApp();
 
 // Overrides
 	// ClassWizard generated virtual function overrides
-	//{{AFX_VIRTUAL(CArelleApp)
+	//{{AFX_VIRTUAL(CXbrlModelApp)
 	//}}AFX_VIRTUAL
 
 	//{{AFX_MSG(CBookmarkApp)
@@ -43,4 +43,4 @@ public:
 //{{AFX_INSERT_LOCATION}}
 // Microsoft Visual C++ will insert additional declarations immediately before the previous line.
 
-#endif // !defined(AFX_ARELLE_H__8BD1A6DA_7546_4A66_9558_AEC6D76EEC14__INCLUDED_)
+#endif // !defined(AFX_XBRLMODEL_H__8BD1A6DA_7546_4A66_9558_AEC6D76EEC14__INCLUDED_)

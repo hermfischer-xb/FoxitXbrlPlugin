@@ -19,9 +19,10 @@ Bookmark.cpp
 
 
 #include "stdafx.h"
-#include "Arelle.h"
-#include "arelletoolhander.h"
+#include "XbrlModel.h"
+#include "xbrlmodeltoolhander.h"
 #include "NavPage.h"
+#include "XbrlPdfTool.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -59,8 +60,8 @@ static char THIS_FILE[] = __FILE__;
 /////////////////////////////////////////////////////////////////////////////
 // CBookmarkApp
 
-BEGIN_MESSAGE_MAP(CArelleApp, CWinApp)
-	//{{AFX_MSG_MAP(CArelleApp)
+BEGIN_MESSAGE_MAP(CXbrlModelApp, CWinApp)
+	//{{AFX_MSG_MAP(CXbrlModelApp)
 		// NOTE - the ClassWizard will add and remove mapping macros here.
 		//    DO NOT EDIT what you see in these blocks of generated code!
 	//}}AFX_MSG_MAP
@@ -69,16 +70,16 @@ END_MESSAGE_MAP()
 /////////////////////////////////////////////////////////////////////////////
 // CBookmarkApp construction
 
-CArelleApp::CArelleApp()
+CXbrlModelApp::CXbrlModelApp()
 {
 	// TODO: add construction code here,
 	// Place all significant initialization in InitInstance
 }
 
 /////////////////////////////////////////////////////////////////////////////
-// The one and only CArelleApp object
+// The one and only CXbrlModelApp object
 
-CArelleApp theApp;
+CXbrlModelApp theApp;
 
 /** 
 	This sample gives an explanation about how to create the bookmark 
@@ -146,15 +147,15 @@ void PILoadRibbonUI(void* pParentWnd)
 	FR_PanelViewCallbacksRec FRPanelViewCallbacks;
 	memset(&FRPanelViewCallbacks, 0, sizeof(FR_PanelViewCallbacksRec));
 	FRPanelViewCallbacks.lStructSize = sizeof(FR_PanelViewCallbacksRec);
-	FRPanelViewCallbacks.FRPanelViewGetName = CArelleToolHandler::Tool_GetName;
-	FRPanelViewCallbacks.FRPanelViewGetTitle = CArelleToolHandler::Tool_GetTitle;
-	FRPanelViewCallbacks.FRPanelViewInitNewView = CArelleToolHandler::Tool_InitNewView;
-	FRPanelViewCallbacks.FRPanelViewOnGetHwnd = CArelleToolHandler::Tool_PanelViewOnGetHwnd;
-	FRPanelViewCallbacks.FRPanelViewOnPanelActive2 = CArelleToolHandler::Tool_PanelViewOnPanelActive;
-	FRPanelViewCallbacks.FRPanelViewOnActive = CArelleToolHandler::Tool_SetActiveView;
-	FRPanelViewCallbacks.FRPanelViewOnDestroyView = CArelleToolHandler::Tool_CloseView;
-	FRPanelViewCallbacks.FRPanelViewGetButtonTip = CArelleToolHandler::Tool_GetButtonTip;
-	FRPanelViewCallbacks.FRPanelViewGetButtonIconUnion = CArelleToolHandler::Tool_PanelViewGetButtonIconUnion;
+	FRPanelViewCallbacks.FRPanelViewGetName = CXbrlModelToolHandler::Tool_GetName;
+	FRPanelViewCallbacks.FRPanelViewGetTitle = CXbrlModelToolHandler::Tool_GetTitle;
+	FRPanelViewCallbacks.FRPanelViewInitNewView = CXbrlModelToolHandler::Tool_InitNewView;
+	FRPanelViewCallbacks.FRPanelViewOnGetHwnd = CXbrlModelToolHandler::Tool_PanelViewOnGetHwnd;
+	FRPanelViewCallbacks.FRPanelViewOnPanelActive2 = CXbrlModelToolHandler::Tool_PanelViewOnPanelActive;
+	FRPanelViewCallbacks.FRPanelViewOnActive = CXbrlModelToolHandler::Tool_SetActiveView;
+	FRPanelViewCallbacks.FRPanelViewOnDestroyView = CXbrlModelToolHandler::Tool_CloseView;
+	FRPanelViewCallbacks.FRPanelViewGetButtonTip = CXbrlModelToolHandler::Tool_GetButtonTip;
+	FRPanelViewCallbacks.FRPanelViewGetButtonIconUnion = CXbrlModelToolHandler::Tool_PanelViewGetButtonIconUnion;
 
 	FRAppAddNavPanelView(&FRPanelViewCallbacks, 0);
 }
@@ -174,6 +175,7 @@ void PILoadStatusBarUI(void* pParentWnd)
 */
 FS_BOOL PIInit(void)
 {
+	XbrlPdfTool::Register();
 	return TRUE;
 }
 
@@ -216,7 +218,7 @@ FS_BOOL PIHandshake(FS_INT32 handshakeVersion, void *handshakeData)
 	PIHandshakeData_V0100* pData = (PIHandshakeData_V0100*)handshakeData;
 	
 	/* Set the name we want to go by */
-	pData->PIHDRegisterPlugin(pData, "FoxitSamplePluginBookmark", (FS_LPCWSTR)L"Bookmark");
+	pData->PIHDRegisterPlugin(pData, "FoxitXBRLXbrlModelPlugin", (FS_LPCWSTR)L"XbrlModel");
 
 	/* If you export your own HFT, do so in here */
 	pData->PIHDSetExportHFTsCallback(pData, &PIExportHFTs);

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FoxitPlugin version="1">
+	<Property 
+		Name="FoxitSamplePlugin/xbrlmodel"
+		FriendlyName="XbrlModel"
+		Description="XBRL Model Plugin"
+		PIPath="XbrlModelDemo.fpi"
+		LoadBehavior="3"
+		MinVersion=""
+  />
+</FoxitPlugin>

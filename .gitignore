@@ -361,3 +361,19 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# Additional native build artifacts
+*.dll
+*.exe
+*.exp
+*.lib
+
+# macOS metadata
+.DS_Store
+
+# Local plugin build artifacts
+/dist/
+/dist-plugins/
+
+# Foxit plugin package output
+*.fpi
