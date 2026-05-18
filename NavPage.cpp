@@ -1357,13 +1357,16 @@ void CNavPage::NavigateToFact(const XbrlFactRecord& fact)
 	// prevents subsequent cross-page navigations from working.
 	FR_PageView curPv = FRDocViewGetCurrentPageView(docView);
 	const int curPage = (curPv != NULL) ? FRPageViewGetPageIndex(curPv) : -1;
-	if (curPage != pageIndex)
+	const bool pageChanged = (curPage != pageIndex);
+	if (pageChanged)
 	{
 		FRDocViewGotoPageView(docView, pageIndex);
 	}
 
 	// Scroll to the fact's top-left within the page if we already have its
-	// cached rect (avoids zoom change unlike GotoPageViewByRect).
+	// cached rect (avoids zoom change unlike GotoPageViewByRect). If the rect
+	// cache isn't ready yet, still jump to the top of the target page so the
+	// user is taken to the correct page immediately.
 	FS_FLOAT destLeft = 0.0f;
 	FS_FLOAT destTop  = 0.0f;
 	bool hasPos = false;
@@ -1385,6 +1388,10 @@ void CNavPage::NavigateToFact(const XbrlFactRecord& fact)
 	if (hasPos)
 	{
 		FRDocViewGotoPageViewByPoint(docView, pageIndex, destLeft, destTop);
+	}
+	else if (pageChanged)
+	{
+		FRDocViewGotoPageViewByPoint(docView, pageIndex, 0.0f, 0.0f);
 	}
 }
 
@@ -1739,7 +1746,7 @@ int CNavPage::GetSelectedClickedFactIndex() const
 {
 	if (m_clickedSelected < 0 || m_clickedSelected >= static_cast<int>(m_clickedFactIndices.size()))
 	{
-		return -1;
+	 return -1;
 	}
 	return m_clickedFactIndices[m_clickedSelected];
 }
